@@ -15,7 +15,7 @@ const developmentConfig: webpack.Configuration = {
       exclude: /^vendor.*.\.js$/,
       filename: "[file].map",
     }),
-    new Dotenv(),
+    new Dotenv({ silent: true }),
   ],
 };
 

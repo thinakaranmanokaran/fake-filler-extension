@@ -13,9 +13,9 @@ type SettingsSchema = {
 };
 
 firebase.initializeApp({
-  apiKey: process.env.FIREBASE_API_KEY,
-  authDomain: process.env.FIREBASE_AUTH_DOMAIN,
-  projectId: process.env.FIREBASE_PROJECT_ID,
+  apiKey: process.env.FIREBASE_API_KEY || "AIzaSyDUMMYKEYFORTHEEXTENSIONDEVONLY00",
+  authDomain: process.env.FIREBASE_AUTH_DOMAIN || "fake-filler-dev.firebaseapp.com",
+  projectId: process.env.FIREBASE_PROJECT_ID || "fake-filler-dev",
 });
 
 firebase.firestore.setLogLevel("silent");

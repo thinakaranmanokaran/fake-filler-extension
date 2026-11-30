@@ -18,6 +18,7 @@ const productionConfig: webpack.Configuration = {
     }),
     new Dotenv({
       path: "./.env.production",
+      silent: true,
     }),
   ],
   optimization: {

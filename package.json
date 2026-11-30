@@ -3,11 +3,11 @@
   "version": "3.0.0",
   "description": "Fills all inputs in a page with dummy data.",
   "scripts": {
-    "start": "npm run-script watch",
-    "build": "npm run-script build-prod",
-    "watch": "cross-env NODE_ENV=development webpack -w --config webpack.config.dev.ts",
-    "build-dev": "cross-env NODE_ENV=development webpack --config webpack.config.dev.ts",
-    "build-prod": "cross-env NODE_ENV=production webpack --config webpack.config.prod.ts",
+    "start": "cross-env NODE_OPTIONS=--openssl-legacy-provider npm run-script watch",
+    "build": "cross-env NODE_OPTIONS=--openssl-legacy-provider npm run-script build-prod",
+    "watch": "cross-env NODE_OPTIONS=--openssl-legacy-provider NODE_ENV=development webpack -w --config webpack.config.dev.ts",
+    "build-dev": "cross-env NODE_OPTIONS=--openssl-legacy-provider NODE_ENV=development webpack --config webpack.config.dev.ts",
+    "build-prod": "cross-env NODE_OPTIONS=--openssl-legacy-provider NODE_ENV=production webpack --config webpack.config.prod.ts",
     "clean": "rimraf ./dist",
     "lint": "eslint src/**/*"
   },

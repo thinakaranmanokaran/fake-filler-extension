@@ -2,7 +2,7 @@ async function getCurrentTabId() {
   let tab;
 	let queryOptions = { active: true, lastFocusedWindow: true };
 	// `tab` will either be a `tabs.Tab` instance or `undefined`.
-   [tab] = await chrome.tabs.query(queryOptions);
+   [tab] = await (chrome as any).tabs.query(queryOptions);
 	return tab?.id ?? -1;
 }
 
@@ -46,9 +46,9 @@ function handleMessage(
 
     case "setProfileBadge": {
       const profile = request.data as IProfile;
-      chrome.action.setBadgeText({ text: "★", tabId: sender.tab?.id });
-      chrome.action.setBadgeBackgroundColor({ color: "#757575", tabId: sender.tab?.id });
-      chrome.action.setTitle({
+      (chrome as any).action.setBadgeText({ text: "★", tabId: sender.tab?.id });
+      (chrome as any).action.setBadgeBackgroundColor({ color: "#757575", tabId: sender.tab?.id });
+      (chrome as any).action.setTitle({
         title: `${GetMessage("actionTitle")}\n${GetMessage("matchedProfile")}: ${profile.name}`,
         tabId: sender.tab?.id,
       });
@@ -56,7 +56,7 @@ function handleMessage(
     }
 
     case "clearProfileBadge": {
-      chrome.action.setBadgeText({ text: "", tabId: sender.tab?.id });
+      (chrome as any).action.setBadgeText({ text: "", tabId: sender.tab?.id });
       return true;
     }
 
@@ -105,8 +105,8 @@ function fillThisInput() {
   window.fakeFiller.fillThisInput()
 }
 
-chrome.action.onClicked.addListener(
-  async () => { await chrome.scripting.executeScript({
+(chrome as any).action.onClicked.addListener(
+  async () => { await (chrome as any).scripting.executeScript({
     func : fillAllInputs,
     target : {
       allFrames : true,
@@ -122,7 +122,7 @@ GetFakeFillerOptions().then((options) => {
 chrome.contextMenus.onClicked.addListener(
   async (info) => {
     if (info.menuItemId === "fake-filler-all") {
-      await chrome.scripting.executeScript({
+      await (chrome as any).scripting.executeScript({
        func : fillAllInputs,
        target : {
          allFrames : true,
@@ -131,7 +131,7 @@ chrome.contextMenus.onClicked.addListener(
       });
     }
     if (info.menuItemId === "fake-filler-form") {
-      await chrome.scripting.executeScript({
+      await (chrome as any).scripting.executeScript({
         func : fillThisForm,
         target : {
           allFrames : true,
@@ -140,7 +140,7 @@ chrome.contextMenus.onClicked.addListener(
       });
     }
     if (info.menuItemId === "fake-filler-input") {
-      await chrome.scripting.executeScript({
+      await (chrome as any).scripting.executeScript({
         func : fillThisInput,
         target : {
           allFrames : true,
@@ -154,7 +154,7 @@ chrome.contextMenus.onClicked.addListener(
 chrome.commands.onCommand.addListener(
   async (command: string) => {
   if (command === "fill_all_inputs") {
-    await chrome.scripting.executeScript({
+    await (chrome as any).scripting.executeScript({
       func : fillAllInputs,
       target : {
         allFrames : true,
@@ -163,7 +163,7 @@ chrome.commands.onCommand.addListener(
     });
   }
   if (command === "fill_this_form") {
-    await chrome.scripting.executeScript({
+    await (chrome as any).scripting.executeScript({
       func : fillThisForm,
       target : {
         allFrames : true,
@@ -172,7 +172,7 @@ chrome.commands.onCommand.addListener(
     });
   }
   if (command === "fill_this_input") {
-    await chrome.scripting.executeScript({
+    await (chrome as any).scripting.executeScript({
       func : fillThisInput,
       target : {
         allFrames : true,
